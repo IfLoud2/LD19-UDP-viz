@@ -15,19 +15,19 @@ Le but est de visualiser les données du Lidar sans fil sur un PC, sans connexio
 
 ```mermaid
 graph LR
-    L[LD19 LiDAR] -->|UART (Tx/Rx)| R[Raspberry Pi Zero 2W]
-    R -->|UDP Stream (Port 9999)| P[PC Windows]
-    P -->|Python PyQtGraph| V[Visualization Window]
+    L["LD19 LiDAR"] -->|"UART (Tx/Rx)"| R["Raspberry Pi Zero 2W"]
+    R -->|"UDP Stream (Port 9999)"| P["PC Windows"]
+    P -->|"Python PyQtGraph"| V["Visualization Window"]
     
     subgraph RPi Logic
-        U[UART Reader] --> P1[Parser (0x54 0x2C)]
-        P1 --> F[Filter & Format]
-        F --> N[Network Sender]
+        U["UART Reader"] --> P1["Parser (0x54 0x2C)"]
+        P1 --> F["Filter & Format"]
+        F --> N["Network Sender"]
     end
     
     subgraph PC Logic
-        S[UDP Listener] --> Q[Data Queue]
-        Q --> G[PyQtGraph Plot]
+        S["UDP Listener"] --> Q["Data Queue"]
+        Q --> G["PyQtGraph Plot"]
     end
 ```
 
