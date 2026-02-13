@@ -86,10 +86,16 @@ graph LR
    python lidar_viz.py
    ```
 
-## 🛠️ Configuration
+## 🎮 Simulation Mode (Demo)
 
-Edit `lidar_viz.py` to adjust:
-- `UDP_PORT`: Default 9999
-- `MAX_DIST_MM`: Max range filter
-- `ANGLE_OFFSET_DEG`: Rotate the view
-- `INVERT_CW`: Flip rotation direction
+If you don't have the hardware yet, you can run a simulation:
+
+1. **Launch Demo**:
+   ```cmd
+   START_SIM_DEMO.bat
+   ```
+   This starts the viewer and a simulator script (`udp_sim.py`) that generates fake LiDAR data (rectangular room + moving obstacle).
+
+2. **Manual Run**:
+   - Terminal 1: `python lidar_viz.py`
+   - Terminal 2: `python udp_sim.py`
